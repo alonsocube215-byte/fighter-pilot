@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fighter Pilot</title>
+<meta name="claude:search" content="A 3D fighter jet combat flight simulator in the browser. Flight school teaches every key, then thirteen campaign missions, an endless war and a base to defend with limited supplies: dogfights with guns and missiles, dodging missiles with flares, ships, bombers and air defenses over an archipelago of islands. First-person cockpit with HUD, radar, map, autopilot and working switches, and an aircraft that shows where it was hit. Stars and ranks. English menus and radio. Also known as: air combat game, dogfight, flight sim, jet simulator.">
+  <script type="module" crossorigin src="./assets/index-BD8v-lip.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CazQ4uS4.css">
+</head>
+<body>
+<!-- Words come from src/i18n/en.ts through data-t. -->
+<canvas id="view" data-t-label="aria.view"></canvas>
+<canvas id="tactical" aria-hidden="true"></canvas>
+<div id="messages"><div id="lesson" hidden></div><div id="subtitle" class="float" aria-live="polite" hidden></div><div id="tip" class="float" hidden></div></div>
+<div id="banner" aria-live="polite" hidden><b></b><span></span></div>
+<div id="objective" hidden></div>
+<div id="landing" aria-live="polite" hidden></div>
+<div id="hint" hidden></div>
+<div id="help" aria-hidden="true"></div>
+
+<section id="loading"><p id="load-text">Loading</p><div id="bar"><i></i></div></section>
+
+<section id="menu" hidden>
+  <div class="card">
+    <h1 data-t="app.title"></h1>
+    <div id="rank" class="rank"></div>
+    <div class="modes">
+      <button id="start-school"><b data-t="menu.school"></b><span data-t="menu.schoolNote"></span></button>
+      <button id="open-missions"><b data-t="menu.missions"></b><span id="missions-note"></span></button>
+      <button id="start-endless"><b data-t="menu.endless"></b><span id="endless-note"></span></button>
+      <button id="start-survival"><b><span data-t="menu.hold"></span> <i id="hold-stars"></i></b><span id="hold-note"></span></button>
+      <button id="start-landing" class="wide"><b data-t="menu.landing"></b><span data-t="menu.landingNote"></span></button>
+    </div>
+    <div class="actions small"><button id="start-runway" data-t="menu.runway"></button><button id="start-west" data-t="menu.west"></button><button id="start-air" data-t="menu.air"></button></div>
+    <details class="sky"><summary><span data-t="menu.sky"></span><b id="sky-now"></b></summary>
+    <fieldset><legend data-t="menu.time"></legend><div class="seg" id="seg-time"></div></fieldset>
+    <fieldset><legend data-t="menu.weather"></legend><div class="seg four" id="seg-weather"></div></fieldset>
+    <fieldset><legend data-t="menu.flow"></legend><div class="seg" id="seg-flow"></div></fieldset></details>
+    <fieldset><legend data-t="menu.quality"></legend><div class="seg" id="seg-quality"></div></fieldset>
+    <p class="credit"><span data-t="menu.creditA"></span><a href="https://www.youtube.com/watch?v=TFJQAoQlfoc" target="_blank" rel="noopener">Cockpit Alarm Sounds And Warnings</a><span data-t="menu.creditB"></span></p>
+  </div>
+</section>
+
+<section id="missions" hidden>
+  <div class="card wide"><div class="head"><h2 data-t="menu.missions"></h2><button id="missions-back" data-t="menu.back"></button></div><ol id="mission-list"></ol></div>
+</section>
+
+<section id="briefing" hidden>
+  <div class="card wide brief"><div class="plan"><canvas id="brief-map" width="640" height="640" role="img" data-t-label="aria.map"></canvas></div>
+    <div class="orders"><small id="brief-no"></small><h2 id="brief-name"></h2><p class="lead" id="brief-text"></p><dl id="brief-facts"></dl><div class="actions"><button id="brief-go" class="primary" data-t="menu.launch"></button><button id="brief-back" data-t="menu.back"></button></div></div></div>
+</section>
+
+<section id="debrief" hidden>
+  <div class="card"><h2 id="debrief-title"></h2><p class="lead" id="debrief-text"></p><div id="debrief-stars" class="stars" role="img"></div><ul id="debrief-goals"></ul><dl id="debrief-stats"></dl><p id="debrief-xp"></p><div id="debrief-rank" class="rank"></div><div class="actions"><button id="debrief-next" class="primary"></button><button id="debrief-again" data-t="menu.again"></button><button id="debrief-menu" data-t="menu.main"></button></div></div>
+</section>
+
+<section id="pause" hidden>
+  <div class="card wide">
+    <h2 data-t="pause.title"></h2>
+    <div class="actions"><button id="resume" class="primary" data-t="pause.resume"></button><button id="restart" data-t="pause.restart"></button><button id="to-menu" data-t="menu.main"></button></div>
+    <div class="cols"><div><h3 data-t="pause.keys"></h3><dl id="keys"></dl></div><div><h3 data-t="pause.sound"></h3><div id="volumes"></div></div></div>
+  </div>
+</section>
+
+</body>
+</html>
