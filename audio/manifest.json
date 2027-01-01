@@ -45,6 +45,8 @@
   "radio-ace": "voice/radio-ace.mp3",
   "radio-win": "voice/radio-win.mp3",
   "radio-lost": "voice/radio-lost.mp3",
+  "radio-lost-again": "voice/radio-lost-again.mp3",
+  "radio-lost-down": "voice/radio-lost-down.mp3",
   "radio-fault": "voice/radio-fault.mp3",
   "radio-fixed": "voice/radio-fixed.mp3",
   "radio-gust": "voice/radio-gust.mp3",
