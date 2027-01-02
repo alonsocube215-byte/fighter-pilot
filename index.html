@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fighter Pilot</title>
 <meta name="claude:search" content="A 3D fighter jet combat flight simulator in the browser. Flight school teaches every key, then twenty-six campaign missions in two seasons, an endless war and a base to defend with limited supplies: dogfights with guns and missiles, dodging missiles with flares, ships, bombers and air defenses over an archipelago of islands. First-person cockpit with HUD, radar, map, autopilot and working switches, and an aircraft that shows where it was hit. Stars and ranks. English menus and radio. Also known as: air combat game, dogfight, flight sim, jet simulator.">
-  <script type="module" crossorigin src="./assets/index-JFF2_2vD.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-6TsuVmEf.css">
+  <script type="module" crossorigin src="./assets/index-CDlsLpfe.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DQSyyjbZ.css">
 </head>
 <body>
 <!-- Words come from src/i18n/en.ts through data-t. -->
@@ -21,16 +21,29 @@
 <div id="hint" hidden></div>
 <div id="film" aria-hidden="true"><i></i><i></i><span data-t="film.skip"></span><p id="final" hidden></p><p id="story" hidden></p><div id="tags"></div></div>
 <div id="stick" aria-hidden="true" hidden><i></i></div>
-<div id="score" hidden><div class="red"><span data-t="pvp.red"></span><i></i><strong></strong></div><time></time><div class="blue"><strong></strong><i></i><span data-t="pvp.blue"></span></div></div>
+<div id="score" hidden><div class="red"><span data-t="pvp.red"></span><i></i><strong></strong></div><p><time></time><small hidden></small></p><div class="blue"><strong></strong><i></i><span data-t="pvp.blue"></span></div></div>
 <ul id="feed" aria-live="polite"></ul>
 <div id="watching" class="float" hidden></div>
 
 <section id="loading"><p id="load-text">Loading</p><div id="bar"><i></i></div></section>
 
+<section id="picker" hidden>
+  <div class="card wide"><div class="head"><div><h2 id="picker-title"></h2><p id="picker-note" class="lead"></p></div><button id="picker-close" data-t="fleet.hub.close"></button></div><div id="picker-list" class="jets"></div></div>
+</section>
+
+<section id="hangar" hidden>
+  <header><button id="hangar-back" data-t="fleet.hub.back"></button><nav id="hangar-areas"></nav><p class="purse"><small data-t="fleet.credits"></small><b id="hangar-credits"></b></p></header>
+  <div id="hangar-card"></div>
+  <aside id="hangar-more"></aside>
+  <p id="hangar-note" role="status" hidden></p>
+  <footer><div class="line"><small id="hangar-count"></small><small data-t="fleet.hub.drag"></small></div><button id="hangar-prev" data-t-label="fleet.hub.prev">‹</button><div id="hangar-strip"></div><button id="hangar-next" data-t-label="fleet.hub.next">›</button></footer>
+</section>
+
 <section id="menu" hidden>
   <div class="card">
     <h1 data-t="app.title"></h1>
     <div id="rank" class="rank"></div>
+    <button id="open-hangar"><img id="hangar-picture" alt=""><span><small data-t="fleet.hub.title"></small><b id="hangar-name"></b></span><em id="hangar-money"></em></button>
     <div class="modes">
       <button id="start-school"><b data-t="menu.school"></b><span data-t="menu.schoolNote"></span></button>
       <button id="open-missions"><b data-t="menu.missions"></b><span id="missions-note"></span></button>
@@ -63,13 +76,14 @@
 
 <section id="briefing" hidden>
   <div class="card wide brief"><div class="plan"><canvas id="brief-map" width="640" height="640" role="img" data-t-label="aria.map"></canvas></div>
-    <div class="orders"><small id="brief-no"></small><h2 id="brief-name"></h2><p class="lead" id="brief-text"></p><dl id="brief-facts"></dl><div class="actions"><button id="brief-go" class="primary" data-t="menu.launch"></button><button id="brief-back" data-t="menu.back"></button></div></div></div>
+    <div class="orders"><small id="brief-no"></small><h2 id="brief-name"></h2><p class="lead" id="brief-text"></p><dl id="brief-facts"></dl><button id="brief-jet" class="pick-jet"></button><div class="actions"><button id="brief-go" class="primary" data-t="menu.launch"></button><button id="brief-back" data-t="menu.back"></button></div></div></div>
 </section>
 
 <section id="pvp" hidden>
   <div class="card">
     <div class="head"><h2 data-t="pvp.title"></h2><button id="pvp-back" data-t="menu.back"></button></div>
     <label class="field" for="pvp-name"><span data-t="pvp.name"></span><input id="pvp-name" type="text" autocomplete="off" spellcheck="false"></label>
+    <button class="pvp-jet pick-jet"></button>
     <div class="doors"><div><h3 data-t="pvp.openTitle"></h3><p data-t="pvp.openText"></p><button id="pvp-open" class="primary" data-t="pvp.open"></button></div>
     <div><h3 data-t="pvp.joinTitle"></h3><div class="line"><input id="pvp-code" type="text" autocomplete="off" spellcheck="false" placeholder="K7M2Q" data-t-label="pvp.code"><button id="pvp-join" data-t="pvp.join"></button></div></div></div>
     <p id="pvp-status" class="status" role="status"></p>
@@ -81,6 +95,7 @@
   <div class="card wide">
     <div class="head"><div><small id="room-role"></small><h2><span data-t="pvp.server"></span> <span id="room-code"></span></h2></div><div class="actions flat"><button id="room-copy" data-t="pvp.copy"></button><button id="room-leave" data-t="pvp.leave"></button></div></div>
     <div class="teams"><div class="team red"><h3><span data-t="pvp.red"></span><small id="wins-red"></small></h3><ul id="team-red"></ul></div><div class="team blue"><h3><span data-t="pvp.blue"></span><small id="wins-blue"></small></h3><ul id="team-blue"></ul></div></div>
+    <button class="pvp-jet pick-jet"></button>
     <fieldset><legend data-t="pvp.size"></legend><div class="seg" id="rule-size"></div></fieldset>
     <div id="rule-list"></div>
     <div class="foot"><p id="room-status" class="status" role="status"></p><button id="room-start" class="primary" data-t="pvp.start"></button></div>
@@ -88,13 +103,14 @@
 </section>
 
 <section id="match" hidden>
-  <div class="card wide"><h2 id="match-title"></h2><p class="lead" id="match-text"></p>
+  <div class="card wide"><h2 id="match-title"></h2><p id="match-tally" hidden></p><p class="lead" id="match-text"></p>
     <div class="teams"><div class="team red"><h3 data-t="pvp.red"></h3><ul id="board-red"></ul></div><div class="team blue"><h3 data-t="pvp.blue"></h3><ul id="board-blue"></ul></div></div>
+    <p class="lead" id="match-next" role="status" hidden></p>
     <div class="actions"><button id="match-again" class="primary" data-t="pvp.again"></button><button id="match-room" data-t="pvp.toRoom"></button><button id="match-leave" data-t="pvp.leave"></button></div></div>
 </section>
 
 <section id="debrief" hidden>
-  <div class="card"><h2 id="debrief-title"></h2><p class="lead" id="debrief-text"></p><div id="debrief-stars" class="stars" role="img"></div><ul id="debrief-goals"></ul><dl id="debrief-stats"></dl><p id="debrief-xp"></p><div id="debrief-rank" class="rank"></div><div class="actions"><button id="debrief-next" class="primary"></button><button id="debrief-again" data-t="menu.again"></button><button id="debrief-menu" data-t="menu.main"></button></div></div>
+  <div class="card"><h2 id="debrief-title"></h2><p class="lead" id="debrief-text"></p><div id="debrief-stars" class="stars" role="img"></div><ul id="debrief-goals"></ul><dl id="debrief-stats"></dl><div id="debrief-pay" hidden></div><p id="debrief-xp"></p><div id="debrief-rank" class="rank"></div><div class="actions"><button id="debrief-next" class="primary"></button><button id="debrief-again" data-t="menu.again"></button><button id="debrief-menu" data-t="menu.main"></button></div></div>
 </section>
 
 <section id="pause" hidden>
